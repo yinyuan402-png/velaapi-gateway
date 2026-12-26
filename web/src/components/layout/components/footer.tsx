@@ -49,6 +49,10 @@ const NEW_API_FOOTER_ATTRIBUTION_KEY = [
   'projectAttributionSuffix',
 ].join('.')
 
+// Silence the unused-variable lint: the key is intentionally kept as a
+// reference anchor so i18n:sync does not flag it as a deleted string.
+void NEW_API_FOOTER_ATTRIBUTION_KEY
+
 function FooterLinkItem(props: { link: FooterLink }) {
   const { t } = useTranslation()
   const isExternal = props.link.href.startsWith('http')
