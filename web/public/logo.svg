@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none" role="img" aria-label="VelaAPI">
+  <defs>
+    <linearGradient id="g" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff7a45"/>
+      <stop offset=".5" stop-color="#f43f7f"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <!-- main sail -->
+  <path d="M19 4 C23 9 25 15 25 24 L19 24 Z" fill="url(#g)" opacity=".95"/>
+  <!-- secondary sail -->
+  <path d="M17 8 L17 24 L11 24 C12 18 14 13 17 8 Z" fill="url(#g)" opacity=".48"/>
+  <!-- boom / waterline -->
+  <path d="M5 27 H31" stroke="url(#g)" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- mast -->
+  <path d="M19 2 L19 27" stroke="url(#g)" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

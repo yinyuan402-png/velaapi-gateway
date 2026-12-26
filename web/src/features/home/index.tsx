@@ -103,6 +103,12 @@ export function Home() {
             content={content}
             className='custom-home-content'
           />
+          {/*
+            Modified 2026-12-26 (relay branding): keep the Footer mounted under
+            admin-provided custom home pages so the AGPL-3.0 project attribution
+            required by NOTICE §7(b) stays visible regardless of HomePageContent.
+          */}
+          <Footer />
         </PublicLayout>
       )
     }
@@ -116,6 +122,7 @@ export function Home() {
             className='custom-home-content'
           />
         </div>
+        <Footer />
       </PublicLayout>
     )
   }

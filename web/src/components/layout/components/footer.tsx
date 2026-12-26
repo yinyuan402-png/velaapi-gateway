@@ -124,20 +124,25 @@ function LegalLinks(props: { leadingSeparator?: boolean }) {
 
 // inline=true returns just the inner span for composition in a parent flex
 // row. inline=false wraps in a centered/right-aligned div (default).
+//
+// Modified 2026-12-26 (relay branding): the attribution suffix is now rendered
+// verbatim from NOTICE §7(b) instead of the translatable i18n key, so locale
+// catalogs can never diverge from the license-required exact string.
+const NOTICE_ATTRIBUTION_TEXT =
+  'Frontend design and development by New API contributors.'
+
 function ProjectAttribution(props: { currentYear: number; inline?: boolean }) {
-  const { t } = useTranslation()
   const content = (
     <span className='text-muted-foreground/45'>
-      &copy; {props.currentYear}{' '}
       <a
         href='https://github.com/QuantumNous/new-api'
         target='_blank'
         rel='noopener noreferrer'
         className='text-foreground/70 hover:text-foreground font-medium transition-colors'
       >
-        {t('New API')}
-      </a>
-      . {t(NEW_API_FOOTER_ATTRIBUTION_KEY)}
+        New API
+      </a>{' '}
+      — {NOTICE_ATTRIBUTION_TEXT}
     </span>
   )
   if (props.inline) {

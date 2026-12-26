@@ -21,8 +21,9 @@ For commercial licensing, please contact support@quantumnous.com
  */
 
 // System Configuration Defaults
-export const DEFAULT_SYSTEM_NAME = 'New API'
-export const DEFAULT_LOGO = '/logo.png'
+// Modified 2026-12-26: VelaAPI branding (relay/v1.0.0-rc.53-branding).
+export const DEFAULT_SYSTEM_NAME = 'VelaAPI'
+export const DEFAULT_LOGO = '/logo.svg'
 
 // LocalStorage Keys
 export const STORAGE_KEYS = {

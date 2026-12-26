@@ -77,6 +77,13 @@ export const THEME_PRESETS = [
     name: 'Lavender Dream',
     swatches: ['oklch(0.5709 0.1808 306.89)', 'oklch(0.811 0.0589 201.14)'],
   },
+  {
+    // VelaAPI brand preset — dawn-orange primary on cool-paper canvas.
+    // Modified 2026-12-26: relay/v1.0.0-rc.53-branding
+    value: 'vela',
+    name: 'VelaAPI',
+    swatches: ['oklch(0.725 0.178 42)', 'oklch(0.635 0.242 352)'],
+  },
 ] as const
 
 export type ThemePreset = (typeof THEME_PRESETS)[number]['value']
@@ -111,8 +118,9 @@ export type ThemeCustomization = {
   contentLayout: ContentLayout
 }
 
+// Modified 2026-12-26: default preset changed to 'vela' for VelaAPI branding.
 export const DEFAULT_THEME_CUSTOMIZATION: ThemeCustomization = {
-  preset: 'default',
+  preset: 'vela',
   font: 'default',
   radius: 'default',
   scale: 'default',
