@@ -28,6 +28,7 @@ import { useAuthStore } from '@/stores/auth-store'
 
 import { AppHeader } from './app-header'
 import { AppSidebar } from './app-sidebar'
+import { ProjectAttribution } from './footer'
 
 type AuthenticatedLayoutProps = {
   children?: React.ReactNode
@@ -56,7 +57,14 @@ export function AuthenticatedLayout(props: AuthenticatedLayoutProps) {
                 'peer-data-[variant=inset]:h-[calc(100svh-var(--app-header-height,0px)-(var(--spacing)*4))]'
               )}
             >
-              {props.children ?? <AnimatedOutlet />}
+              <div className='flex min-h-0 flex-1 flex-col'>
+                <div className='min-h-0 min-w-0 flex-1'>
+                  {props.children ?? <AnimatedOutlet />}
+                </div>
+                <div className='bg-background/80 shrink-0 border-t px-4 py-2 text-center text-xs backdrop-blur-sm'>
+                  <ProjectAttribution />
+                </div>
+              </div>
             </SidebarInset>
           </div>
         </SidebarProvider>

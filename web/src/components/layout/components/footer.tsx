@@ -129,31 +129,22 @@ function LegalLinks(props: { leadingSeparator?: boolean }) {
 // inline=true returns just the inner span for composition in a parent flex
 // row. inline=false wraps in a centered/right-aligned div (default).
 //
-// Modified 2026-12-26 (relay branding): the attribution suffix is now rendered
-// verbatim from NOTICE §7(b) instead of the translatable i18n key, so locale
-// catalogs can never diverge from the license-required exact string.
+// Modified 2026-12-27 (relay branding): keep the required attribution text
+// stable across locales while presenting the VelaAPI brand consistently.
 const NOTICE_ATTRIBUTION_TEXT =
   'Frontend design and development by New API contributors.'
 
-function ProjectAttribution(props: { currentYear: number; inline?: boolean }) {
+export function ProjectAttribution(props: { inline?: boolean; className?: string }) {
   const content = (
-    <span className='text-muted-foreground/45'>
-      <a
-        href='https://github.com/QuantumNous/new-api'
-        target='_blank'
-        rel='noopener noreferrer'
-        className='text-foreground/70 hover:text-foreground font-medium transition-colors'
-      >
-        New API
-      </a>{' '}
-      — {NOTICE_ATTRIBUTION_TEXT}
+    <span className={cn('text-muted-foreground/45', props.className)}>
+      VelaAPI — {NOTICE_ATTRIBUTION_TEXT}
     </span>
   )
   if (props.inline) {
     return content
   }
   return (
-    <div className='text-muted-foreground/45 text-center text-xs sm:text-right'>
+    <div className='text-center text-xs sm:text-right'>
       {content}
     </div>
   )
@@ -168,8 +159,8 @@ export function Footer(props: FooterProps) {
     demoSiteEnabled,
   } = useSystemConfig()
 
-  const displayLogo = systemLogo || props.logo || '/logo.png'
-  const displayName = systemName || props.name || 'New API'
+  const displayLogo = systemLogo || props.logo || '/logo.svg'
+  const displayName = systemName || props.name || 'VelaAPI'
   const isDemoSiteMode = Boolean(demoSiteEnabled)
   const currentYear = new Date().getFullYear()
 
@@ -249,7 +240,7 @@ export function Footer(props: FooterProps) {
             />
             <div className='border-border/60 text-muted-foreground/45 flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t pt-4 text-xs sm:w-auto sm:justify-end sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5'>
               <LegalLinks />
-              <ProjectAttribution currentYear={currentYear} inline />
+              <ProjectAttribution inline />
             </div>
           </div>
         </div>
@@ -311,7 +302,7 @@ export function Footer(props: FooterProps) {
             </span>
             <LegalLinks leadingSeparator />
           </div>
-          <ProjectAttribution currentYear={currentYear} />
+          <ProjectAttribution />
         </div>
       </div>
     </footer>

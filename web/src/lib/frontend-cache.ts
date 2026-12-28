@@ -18,7 +18,10 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { THEME_STORAGE_KEYS } from '@/lib/theme-storage'
 
-const FRONTEND_CACHE_VERSION = 'default-v1'
+// Bump this whenever a branding/layout migration must invalidate stale local
+// UI state from a previous build. Authentication and user-facing theme choices
+// are handled separately by their versioned storage keys.
+const FRONTEND_CACHE_VERSION = 'vela-v2'
 const FRONTEND_CACHE_VERSION_KEY = 'newapi:default:cache-version'
 const PRESERVED_LOCAL_STORAGE_KEYS = new Set([
   FRONTEND_CACHE_VERSION_KEY,

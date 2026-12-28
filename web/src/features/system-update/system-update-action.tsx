@@ -18,7 +18,6 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import {
   ArrowUp01Icon,
-  InformationCircleIcon,
   RefreshIcon,
 } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
@@ -96,25 +95,9 @@ function AdminSystemUpdateAction(props: SystemUpdateActionProps) {
   if (versionPresentation) {
     triggerContent = (
       <>
-        <HugeiconsIcon
-          icon={update.shouldNotify ? ArrowUp01Icon : InformationCircleIcon}
-          className={cn(
-            '@min-[22rem]/system-brand:hidden',
-            update.shouldNotify && 'text-primary'
-          )}
-          aria-hidden='true'
-        />
-        <span className='hidden max-w-32 truncate font-mono text-xs @min-[22rem]/system-brand:inline'>
+        <span className='max-w-44 truncate font-mono text-xs @min-[22rem]/system-brand:inline'>
           {version}
         </span>
-        {update.shouldNotify && (
-          <Badge
-            variant='secondary'
-            className='bg-primary/10 text-primary hidden h-5 px-1.5 text-[10px] @min-[22rem]/system-brand:inline-flex'
-          >
-            {t('Update available')}
-          </Badge>
-        )}
       </>
     )
   }
@@ -136,7 +119,7 @@ function AdminSystemUpdateAction(props: SystemUpdateActionProps) {
           className={cn(
             'relative',
             versionPresentation &&
-              'text-muted-foreground size-8 px-0 @min-[22rem]/system-brand:h-7 @min-[22rem]/system-brand:w-auto @min-[22rem]/system-brand:gap-1.5 @min-[22rem]/system-brand:px-1.5',
+              'text-muted-foreground h-7 w-auto bg-transparent px-1.5 shadow-none hover:bg-transparent',
             !versionPresentation &&
               compact &&
               'size-8 px-0 lg:w-auto lg:gap-1.5 lg:px-2.5',
@@ -146,7 +129,7 @@ function AdminSystemUpdateAction(props: SystemUpdateActionProps) {
           )}
         >
           {triggerContent}
-          {update.shouldNotify && (versionPresentation || compact) && (
+          {update.shouldNotify && !versionPresentation && compact && (
             <Badge
               aria-hidden='true'
               className={cn(

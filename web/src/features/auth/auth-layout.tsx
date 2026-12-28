@@ -20,6 +20,7 @@ import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 
 import { Skeleton } from '@/components/ui/skeleton'
+import { ProjectAttribution } from '@/components/layout/components/footer'
 import { useSystemConfig } from '@/hooks/use-system-config'
 
 type AuthLayoutProps = {
@@ -43,7 +44,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
             <img
               src={logo}
               alt={t('Logo')}
-              className='h-8 w-8 rounded-full object-cover'
+              className='h-8 w-8 rounded-none object-contain'
             />
           )}
         </div>
@@ -57,6 +58,9 @@ export function AuthLayout({ children }: AuthLayoutProps) {
         <div className='mx-auto flex w-full flex-col justify-center space-y-2 px-4 py-8 sm:w-[480px] sm:p-8'>
           {children}
         </div>
+      </div>
+      <div className='absolute inset-x-0 bottom-4 text-center text-xs'>
+        <ProjectAttribution />
       </div>
     </div>
   )
