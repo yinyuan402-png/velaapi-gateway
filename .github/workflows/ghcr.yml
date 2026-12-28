@@ -25,6 +25,6 @@ jobs:
           context: .
           platforms: linux/amd64
           push: true
-          tags: ghcr.io/yinyuan402-png/velaapi-gateway:v1.0.0-rc.53-relay.3
+          tags: ghcr.io/yinyuan402-png/velaapi-gateway:v1.0.0-rc.53-relay.4
       - name: Digest ${{ steps.build.outputs.digest }}
         run: echo "${{ steps.build.outputs.digest }}" >> "$GITHUB_STEP_SUMMARY"
