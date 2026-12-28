@@ -359,3 +359,7 @@ If this project is helpful to you, welcome to give us a ⭐️ Star！
 <sub>Built with ❤️ by QuantumNous</sub>
 
 </div>
+
+## VelaAPI Gateway
+
+Upstream: [QuantumNous/new-api](https://github.com/QuantumNous/new-api) (v1.0.0-rc.53).
