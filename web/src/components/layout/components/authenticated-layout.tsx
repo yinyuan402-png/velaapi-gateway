@@ -55,7 +55,7 @@ export function AuthenticatedLayout(props: AuthenticatedLayoutProps) {
               )}
             >
               <div className='flex min-h-0 flex-1 flex-col'>
-                <div className='min-h-0 min-w-0 flex-1'>
+                <div className='min-h-0 min-w-0 flex-1 overflow-y-auto'>
                   {props.children ?? <AnimatedOutlet />}
                 </div>
                 <div className='bg-background/80 shrink-0 border-t px-4 py-2 text-center text-xs backdrop-blur-sm'>
